@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# MatchTagger V4.2 - 2026-08-22 - forced-layout-refresh
+# MatchTagger V4.3 - 2026-08-22 - compact-live-layout
 CACHE:
 ./
 index.html
-style-v42.css
-app-v42.js
+style-v43.css
+app-v43.js
 manifest.webmanifest
 icon-180.png
 icon-512.png
