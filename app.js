@@ -1,7 +1,7 @@
 (function(){
   'use strict';
 
-  var VERSION='4.0';
+  var VERSION='4.1';
   var GAME_KEY='matchtagger_v4_game';
   var BOARDS_KEY='matchtagger_v4_boards';
   var PREFS_KEY='matchtagger_v4_prefs';
@@ -121,7 +121,7 @@
   function findEventIndex(id){for(var i=0;i<game.events.length;i++)if(String(game.events[i].id)===String(id))return i;return -1}
   function activeContinuous(){if(!game||game.activeContinuousId==null)return null;var i=findEventIndex(game.activeContinuousId);return i>=0?game.events[i]:null}
 
-  function renderLive(){if(!game)return;showScreen('liveScreen');$('liveDate').textContent=formatDate(game.date)+(game.kickoff?' · Anstoß '+game.kickoff:'');$('liveMatchName').textContent=game.teamA+' – '+game.teamB;$('liveCompetition').textContent=game.competition||formatLabel(game.periodCount,game.minutesPerPeriod);$('teamABtn').textContent=game.teamA.toUpperCase();$('teamBBtn').textContent=game.teamB.toUpperCase();$('scoreTeamA').textContent=game.teamA;$('scoreTeamB').textContent=game.teamB;$('liveBoardName').textContent=game.boardName;$('startPauseBtn').textContent=game.running?'⏸ Pause':'▶ Start';updateTeamButtons();renderTags();renderEvents();updateScore();updateLiveClock();updateLiveStatus()}
+  function renderLive(){if(!game)return;showScreen('liveScreen');$('liveDate').textContent=formatDate(game.date)+(game.kickoff?' · Anstoß '+game.kickoff:'');$('liveMatchName').textContent=game.matchName||game.teamA+' – '+game.teamB;$('liveCompetition').textContent=game.competition||formatLabel(game.periodCount,game.minutesPerPeriod);$('teamABtn').textContent=game.teamA.toUpperCase();$('teamBBtn').textContent=game.teamB.toUpperCase();$('scoreTeamA').textContent=game.teamA;$('scoreTeamB').textContent=game.teamB;$('liveBoardName').textContent=game.boardName;$('startPauseBtn').textContent=game.running?'⏸ Pause':'▶ Start';updateTeamButtons();renderTags();renderEvents();updateScore();updateLiveClock();updateLiveStatus()}
   function updateScore(){var s=score();$('scoreA').textContent=String(s.a);$('scoreB').textContent=String(s.b);$('scoreTeamA').style.color=game.teamAColor;$('scoreTeamB').style.color=game.teamBColor}
   function updateTeamButtons(){var a=$('teamABtn'),b=$('teamBBtn');a.className='team-btn'+(game.selectedTeam==='A'?' active':'');b.className='team-btn'+(game.selectedTeam==='B'?' active':'');a.style.borderColor=game.teamAColor;b.style.borderColor=game.teamBColor;if(game.selectedTeam==='A'){a.style.backgroundColor=game.teamAColor;a.style.color=contrastText(game.teamAColor);b.style.backgroundColor='#252525';b.style.color='#f7f7f7'}else{b.style.backgroundColor=game.teamBColor;b.style.color=contrastText(game.teamBColor);a.style.backgroundColor='#252525';a.style.color='#f7f7f7'}}
   function countsForSelectedTeam(){var c={};if(!game)return c;for(var i=0;i<game.events.length;i++){var e=game.events[i];if(e.team===game.selectedTeam)c[e.code]=(c[e.code]||0)+1}return c}
