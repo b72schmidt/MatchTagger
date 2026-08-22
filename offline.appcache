@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# MatchTagger V4.0 - 2026-08-22 - dark-score-continuous
+# MatchTagger V4.2 - 2026-08-22 - forced-layout-refresh
 CACHE:
 ./
 index.html
-style.css
-app.js
+style-v42.css
+app-v42.js
 manifest.webmanifest
 icon-180.png
 icon-512.png
