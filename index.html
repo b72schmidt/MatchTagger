@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MatchTagger">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
@@ -15,23 +15,32 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <div>
-        <div class="eyebrow">MATCH TAGGER</div>
-        <input id="matchName" class="match-name" value="Neues Spiel" aria-label="Spielname">
+      <div class="title-wrap">
+        <div class="eyebrow">MATCH TAGGER · SPIELTAG</div>
+        <input id="matchName" class="match-name" value="Mein Team - Gegner" aria-label="Spielname">
       </div>
       <div class="clock-wrap">
-        <div id="periodLabel" class="period">H1</div>
+        <div id="periodLabel" class="period">1. HZ</div>
         <div id="clock" class="clock">00:00.0</div>
       </div>
     </header>
 
     <main>
+      <section class="team-select" aria-label="Team auswählen">
+        <button id="ourTeamBtn" class="team-btn active">MEIN TEAM</button>
+        <button id="oppTeamBtn" class="team-btn">GEGNER</button>
+      </section>
+
       <section class="controls">
         <button id="startPause" class="primary">▶ Start</button>
-        <button id="periodBtn">H1 / H2</button>
+        <button id="periodBtn">⇄ 2. HZ</button>
+        <button id="minusSecBtn" class="small-action">− 1 s</button>
+        <button id="plusSecBtn" class="small-action">+ 1 s</button>
         <button id="undoBtn">↶ Letzten löschen</button>
-        <button id="resetBtn" class="danger">Neu</button>
+        <button id="resetBtn" class="danger">Neues Spiel</button>
       </section>
+
+      <div id="statusLine" class="status-line">Bereit · Mein Team</div>
 
       <section id="tagGrid" class="tag-grid" aria-label="Tag Buttons"></section>
 
@@ -45,15 +54,19 @@
 
       <section class="panel settings-panel">
         <details>
-          <summary>Einstellungen &amp; Export</summary>
+          <summary>Spiel &amp; Export einstellen</summary>
           <div class="settings-body">
+            <div class="form-row two-col">
+              <label>Mein Team<input id="ourTeamName" type="text" value="Mein Team"></label>
+              <label>Gegner<input id="oppTeamName" type="text" value="Gegner"></label>
+            </div>
             <div class="form-row two-col">
               <label>Vorlauf (Sek.)<input id="lead" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
               <label>Nachlauf (Sek.)<input id="lag" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
             </div>
             <div class="form-row">
               <label>Tags (durch Komma getrennt)
-                <textarea id="tagEditor" rows="3"></textarea>
+                <textarea id="tagEditor" rows="4"></textarea>
               </label>
               <button id="applyTags">Tags übernehmen</button>
             </div>
@@ -62,7 +75,9 @@
               <button id="showXmlBtn">XML anzeigen</button>
               <button id="copyXmlBtn">XML kopieren</button>
             </div>
-            <div id="exportHint" class="hint">Auf iOS 12 öffnet „XML exportieren“ die Datei ggf. in Safari. Von dort über Teilen → „In Dateien sichern“.</div>
+            <div class="hint">
+              Empfohlener Ablauf: Uhr beim Anpfiff starten, in der Halbzeit pausieren, auf „2. HZ“ wechseln und beim Wiederanpfiff fortsetzen. Die Team-Auswahl wird als XML-Label mitgespeichert.
+            </div>
             <textarea id="xmlPreview" class="xml-preview" rows="12" readonly hidden></textarea>
           </div>
         </details>
