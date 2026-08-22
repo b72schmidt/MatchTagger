@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MatchTagger">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#171717">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
@@ -20,13 +20,12 @@
         <div class="brand">Spielanalyse</div>
       </div>
       <div class="header-badges">
-        <span class="version-badge">V3</span>
+        <span class="version-badge">V4</span>
         <span id="networkBadge" class="network-badge">ONLINE</span>
       </div>
     </header>
 
     <main>
-      <!-- START / SETUP -->
       <section id="setupScreen" class="screen">
         <div id="resumeCard" class="resume-card" hidden>
           <div class="resume-copy">
@@ -42,150 +41,84 @@
         </div>
 
         <section class="hero-panel">
-          <div>
-            <div class="eyebrow">NEUES SPIEL</div>
-            <h1>Spiel vorbereiten</h1>
-            <p>Spieldaten und Code-Board wählen. Danach zeigt MatchTagger nur noch die Live-Oberfläche.</p>
-          </div>
+          <div class="eyebrow">NEUES SPIEL</div>
+          <h1>Spiel vorbereiten</h1>
+          <p>Spieldaten, Teamfarben, Spielformat und Code-Board festlegen. Danach startet die reduzierte Live-Oberfläche.</p>
         </section>
 
         <section class="panel setup-panel">
-          <div class="section-heading">
-            <div>
-              <div class="step-number">1</div>
-              <h2>Spieldaten</h2>
-            </div>
+          <div class="section-heading"><div><div class="step-number">1</div><h2>Spieldaten</h2></div></div>
+          <div class="form-grid three-col">
+            <label>Datum<input id="setupDate" type="date"></label>
+            <label>Anstoßzeit<input id="setupKickoff" type="time"></label>
+            <label>Spielname <span class="optional">optional</span><input id="setupMatchName" type="text" placeholder="z. B. Testspiel U17"></label>
           </div>
-
           <div class="form-grid two-col">
-            <label>Datum
-              <input id="setupDate" type="date">
-            </label>
-            <label>Spielname <span class="optional">optional</span>
-              <input id="setupMatchName" type="text" placeholder="z. B. Testspiel U17">
-            </label>
+            <label>Team A<input id="setupTeamA" type="text" placeholder="Mein Team"></label>
+            <label>Team B<input id="setupTeamB" type="text" placeholder="Gegner"></label>
           </div>
-
           <div class="form-grid two-col">
-            <label>Team A
-              <input id="setupTeamA" type="text" placeholder="Mein Team">
+            <label>Farbe Team A
+              <div class="color-select-wrap"><span id="teamAColorSwatch" class="color-swatch"></span><select id="setupTeamAColor" class="color-select"></select></div>
             </label>
-            <label>Team B
-              <input id="setupTeamB" type="text" placeholder="Gegner">
+            <label>Farbe Team B
+              <div class="color-select-wrap"><span id="teamBColorSwatch" class="color-swatch"></span><select id="setupTeamBColor" class="color-select"></select></div>
             </label>
           </div>
-
           <div class="form-grid two-col">
-            <label>Wettbewerb <span class="optional">optional</span>
-              <input id="setupCompetition" type="text" placeholder="Liga, Pokal, Freundschaftsspiel …">
-            </label>
+            <label>Wettbewerb <span class="optional">optional</span><input id="setupCompetition" type="text" placeholder="Liga, Pokal, Freundschaftsspiel …"></label>
             <label>Spielort
-              <select id="setupVenue">
-                <option value="home">Heim</option>
-                <option value="away">Auswärts</option>
-                <option value="neutral">Neutral</option>
-              </select>
+              <select id="setupVenue"><option value="home">Heim</option><option value="away">Auswärts</option><option value="neutral">Neutral</option></select>
             </label>
           </div>
         </section>
 
         <section class="panel setup-panel">
-          <div class="section-heading">
-            <div>
-              <div class="step-number">2</div>
-              <h2>Spielformat</h2>
-            </div>
-          </div>
-
+          <div class="section-heading"><div><div class="step-number">2</div><h2>Spielformat</h2></div></div>
           <label>Spielformat
             <select id="formatSelect">
               <option value="2x45">2 × 45 Minuten</option>
               <option value="2x40">2 × 40 Minuten</option>
               <option value="2x35">2 × 35 Minuten</option>
-              <option value="2x30">2 × 30 Minuten</option>
               <option value="3x30">3 × 30 Minuten</option>
-              <option value="3x20">3 × 20 Minuten</option>
-              <option value="4x15">4 × 15 Minuten</option>
-              <option value="custom">Benutzerdefiniert</option>
+              <option value="custom">Frei definierbar</option>
             </select>
           </label>
-
           <div id="customFormat" class="form-grid two-col custom-format" hidden>
-            <label>Anzahl Abschnitte
-              <input id="customPeriods" type="number" inputmode="numeric" min="1" max="8" step="1" value="3">
-            </label>
-            <label>Minuten pro Abschnitt
-              <input id="customMinutes" type="number" inputmode="decimal" min="1" max="120" step="1" value="25">
-            </label>
+            <label>Anzahl Abschnitte<input id="customPeriods" type="number" inputmode="numeric" min="1" max="8" step="1" value="3"></label>
+            <label>Minuten pro Abschnitt<input id="customMinutes" type="number" inputmode="decimal" min="1" max="120" step="1" value="25"></label>
           </div>
-          <div id="formatHint" class="inline-hint">Gesamte reguläre Spielzeit: 90 Minuten</div>
+          <div id="formatHint" class="inline-hint"></div>
         </section>
 
         <section class="panel setup-panel">
-          <div class="section-heading board-heading">
-            <div>
-              <div class="step-number">3</div>
-              <h2>Code-Board</h2>
-            </div>
-            <span id="boardCountBadge" class="badge">0 Boards</span>
-          </div>
-
-          <label>Board für dieses Spiel
-            <select id="boardSelect"></select>
-          </label>
+          <div class="section-heading board-heading"><div><div class="step-number">3</div><h2>Code-Board</h2></div><span id="boardCountBadge" class="badge">0 Boards</span></div>
+          <label>Board für dieses Spiel<select id="boardSelect"></select></label>
           <div id="boardPreview" class="board-preview"></div>
-
-          <div class="board-actions">
-            <button id="editBoardBtn">Bearbeiten</button>
-            <button id="duplicateBoardBtn">Duplizieren</button>
-            <button id="newBoardBtn">+ Neues Board</button>
-          </div>
-
-          <div class="backup-row">
-            <button id="exportBoardsBtn" class="small-button">Code-Boards sichern</button>
-            <button id="importBoardsBtn" class="small-button">Code-Boards importieren</button>
-            <input id="importBoardsFile" type="file" accept="application/json,.json" hidden>
-          </div>
-          <p class="muted small-copy">Boards werden dauerhaft lokal auf diesem iPad gespeichert. Die Sicherung erstellt zusätzlich eine JSON-Datei bzw. zeigt den Sicherungsinhalt zum Kopieren an.</p>
+          <div class="board-actions"><button id="editBoardBtn">Bearbeiten</button><button id="duplicateBoardBtn">Duplizieren</button><button id="newBoardBtn">+ Neues Board</button></div>
+          <div class="backup-row"><button id="exportBoardsBtn" class="small-button">Code-Boards sichern</button><button id="importBoardsBtn" class="small-button">Code-Boards importieren</button><input id="importBoardsFile" type="file" accept="application/json,.json" hidden></div>
+          <p class="muted small-copy">„Durchgehend“ erzeugt einen Zeitbereich bis zum nächsten durchgehenden Tag. Event-Tags nutzen Vor- und Nachlauf.</p>
         </section>
 
         <div id="setupError" class="validation" aria-live="polite"></div>
         <button id="startGameBtn" class="start-game-button">SPIEL STARTEN</button>
       </section>
 
-      <!-- BOARD EDITOR -->
       <section id="boardScreen" class="screen" hidden>
-        <div class="screen-title-row">
-          <div>
-            <div class="eyebrow">CODE-BOARD</div>
-            <h1 id="boardEditorHeading">Board bearbeiten</h1>
-          </div>
-          <button id="cancelBoardBtn">Abbrechen</button>
-        </div>
-
+        <div class="screen-title-row"><div><div class="eyebrow">CODE-BOARD</div><h1 id="boardEditorHeading">Board bearbeiten</h1></div><button id="cancelBoardBtn">Abbrechen</button></div>
         <section class="panel">
-          <label>Board-Name
-            <input id="boardNameInput" type="text" maxlength="60" placeholder="z. B. Offensivanalyse">
-          </label>
-          <p class="muted small-copy">Vorlauf und Nachlauf werden pro Tag gespeichert. Ein „Tor“ kann damit z. B. mehr Video vor dem Ereignis erhalten als ein „Foul“.</p>
+          <label>Board-Name<input id="boardNameInput" type="text" maxlength="60" placeholder="z. B. Offensivanalyse"></label>
+          <p class="muted small-copy">Typ „Durchgehend“ bleibt aktiv, bis ein anderer durchgehender Code gestartet wird. Die Reihe bestimmt die Position im Live-Board.</p>
         </section>
-
         <section class="panel">
-          <div class="editor-table-head">
-            <span>Code</span><span>Vorlauf</span><span>Nachlauf</span><span></span>
-          </div>
+          <div class="editor-table-head"><span>Code</span><span>Typ</span><span>Reihe</span><span>Vorlauf</span><span>Nachlauf</span><span></span></div>
           <div id="boardTagRows"></div>
           <button id="addBoardTagBtn" class="add-row-button">+ Code hinzufügen</button>
         </section>
-
         <div id="boardError" class="validation" aria-live="polite"></div>
-        <div class="editor-actions">
-          <button id="deleteBoardBtn" class="danger-ghost">Board löschen</button>
-          <button id="saveBoardBtn" class="primary">Board speichern</button>
-        </div>
+        <div class="editor-actions"><button id="deleteBoardBtn" class="danger-ghost">Board löschen</button><button id="saveBoardBtn" class="primary">Board speichern</button></div>
       </section>
 
-      <!-- LIVE -->
       <section id="liveScreen" class="screen" hidden>
         <header class="live-header">
           <div class="live-match-wrap">
@@ -193,17 +126,17 @@
             <div id="liveMatchName" class="live-match">Team A – Team B</div>
             <div id="liveCompetition" class="muted"></div>
           </div>
+          <div class="scoreboard" aria-label="Spielstand">
+            <div id="scoreTeamA" class="score-team">A</div>
+            <div class="score-line"><span id="scoreA">0</span><span class="score-separator">:</span><span id="scoreB">0</span></div>
+            <div id="scoreTeamB" class="score-team">B</div>
+          </div>
           <div class="live-clock-wrap">
             <div id="livePeriod" class="period">1. HZ</div>
             <div id="liveClock" class="clock">00:00.0</div>
             <div id="liveTarget" class="clock-target">/ 45:00</div>
           </div>
         </header>
-
-        <section class="team-select" aria-label="Team auswählen">
-          <button id="teamABtn" class="team-btn active">TEAM A</button>
-          <button id="teamBBtn" class="team-btn">TEAM B</button>
-        </section>
 
         <section class="controls live-controls">
           <button id="startPauseBtn" class="primary">▶ Start</button>
@@ -214,95 +147,58 @@
           <button id="finishGameBtn" class="danger">Spiel beenden</button>
         </section>
 
+        <section class="team-block">
+          <div class="team-caption">TEAM FÜR DEN NÄCHSTEN TAG</div>
+          <div class="team-select" aria-label="Team auswählen"><button id="teamABtn" class="team-btn active">TEAM A</button><button id="teamBBtn" class="team-btn">TEAM B</button></div>
+        </section>
+
         <div id="liveStatus" class="status-line">Bereit</div>
         <div id="periodReached" class="period-reached" hidden>Abschnittszeit erreicht</div>
 
         <section class="live-content">
           <div class="tag-area">
-            <div class="live-board-row">
-              <div>
-                <div class="eyebrow">CODE-BOARD</div>
-                <div id="liveBoardName" class="live-board-name"></div>
-              </div>
-              <span id="liveEventCount" class="badge">0 Tags</span>
-            </div>
+            <div class="live-board-row"><div><div class="eyebrow">CODE-BOARD</div><div id="liveBoardName" class="live-board-name"></div></div><span id="liveEventCount" class="badge">0 Tags</span></div>
+            <div id="activeContinuousBar" class="active-continuous" hidden></div>
             <div id="tagGrid" class="tag-grid" aria-label="Tag Buttons"></div>
           </div>
-
           <aside class="panel recent-panel">
-            <div class="panel-title-row">
-              <h2>Letzte Tags</h2>
-              <span id="recentCountBadge" class="badge">0</span>
-            </div>
+            <div class="panel-title-row"><h2>Letzte Tags</h2><span id="recentCountBadge" class="badge">0</span></div>
             <div id="eventList" class="event-list"><div class="empty">Noch keine Tags.</div></div>
           </aside>
         </section>
       </section>
 
-      <!-- SUMMARY -->
       <section id="summaryScreen" class="screen" hidden>
         <div class="screen-title-row">
-          <div>
-            <div class="eyebrow">SPIEL BEENDET</div>
-            <h1 id="summaryTitle">Zusammenfassung</h1>
-            <div id="summaryMeta" class="muted"></div>
-          </div>
-          <div class="summary-total">
-            <span id="summaryCount">0</span>
-            <small>Tags</small>
-          </div>
+          <div><div class="eyebrow">ZUSAMMENFASSUNG</div><h1 id="summaryTitle">Team A – Team B</h1><div id="summaryMeta" class="muted"></div></div>
+          <div class="summary-score"><span id="summaryScoreA">0</span><span>:</span><span id="summaryScoreB">0</span></div>
         </div>
-
         <section class="summary-kpis">
-          <div class="kpi"><span>Spieldauer</span><strong id="summaryDuration">00:00</strong></div>
-          <div class="kpi"><span>Abschnitte</span><strong id="summaryPeriods">2 × 45</strong></div>
-          <div class="kpi"><span>Code-Board</span><strong id="summaryBoard">Standard</strong></div>
+          <div class="kpi"><span>Tags</span><strong id="summaryCount">0</strong></div>
+          <div class="kpi"><span>Spielzeit</span><strong id="summaryDuration">00:00</strong></div>
+          <div class="kpi"><span>Anstoß</span><strong id="summaryKickoff">–</strong></div>
+          <div class="kpi"><span>Format</span><strong id="summaryPeriods">2 × 45 Min.</strong></div>
+          <div class="kpi"><span>Board</span><strong id="summaryBoard">Standard Spiel</strong></div>
         </section>
-
         <section class="panel">
           <div class="panel-title-row"><h2>Tag-Auswertung</h2></div>
-          <div class="summary-table-wrap">
-            <table class="summary-table">
-              <thead><tr><th>Code</th><th id="summaryTeamAHead">Team A</th><th id="summaryTeamBHead">Team B</th><th>Gesamt</th></tr></thead>
-              <tbody id="summaryTableBody"></tbody>
-            </table>
-          </div>
+          <div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Code</th><th id="summaryTeamAHead">Team A</th><th id="summaryTeamBHead">Team B</th><th>Gesamt</th></tr></thead><tbody id="summaryTableBody"></tbody></table></div>
         </section>
-
-        <section class="panel export-panel">
-          <div class="panel-title-row"><h2>Export</h2></div>
-          <div class="export-actions">
-            <button id="exportXmlBtn" class="primary">XML exportieren</button>
-            <button id="showXmlBtn">XML anzeigen</button>
-            <button id="copyXmlBtn">XML kopieren</button>
-          </div>
-          <textarea id="xmlPreview" class="xml-preview" rows="14" readonly hidden></textarea>
+        <section class="panel">
+          <h2>XML Export</h2>
+          <p class="muted small-copy">Event-Tags werden mit Vor-/Nachlauf exportiert. Durchgehende Tags erhalten ihre echte Start- und Endzeit.</p>
+          <div class="export-actions"><button id="exportXmlBtn" class="primary">XML exportieren</button><button id="showXmlBtn">XML anzeigen</button><button id="copyXmlBtn">XML kopieren</button></div>
+          <textarea id="xmlPreview" class="xml-preview" rows="11" hidden></textarea>
         </section>
-
-        <div class="summary-actions">
-          <button id="backToLiveBtn">Zurück zum Tagging</button>
-          <button id="newGameFromSummaryBtn" class="primary">Neues Spiel</button>
-        </div>
+        <div class="summary-actions"><button id="backToLiveBtn">Zurück zum Spiel</button><button id="newGameFromSummaryBtn" class="danger-ghost">Neues Spiel</button></div>
       </section>
 
-      <!-- BACKUP PREVIEW -->
       <section id="backupScreen" class="screen" hidden>
-        <div class="screen-title-row">
-          <div>
-            <div class="eyebrow">CODE-BOARD-SICHERUNG</div>
-            <h1>Sicherung kopieren</h1>
-          </div>
-          <button id="closeBackupBtn">Zurück</button>
-        </div>
-        <section class="panel">
-          <p class="muted">Falls dein iPad die JSON-Datei nicht direkt speichert, kopiere diesen Inhalt und sichere ihn z. B. in einer Textdatei.</p>
-          <textarea id="backupPreview" class="xml-preview" rows="18" readonly></textarea>
-          <button id="copyBackupBtn" class="primary full-width">Sicherung kopieren</button>
-        </section>
+        <div class="screen-title-row"><div><div class="eyebrow">CODE-BOARDS</div><h1>Sicherung</h1></div><button id="closeBackupBtn">Schließen</button></div>
+        <section class="panel"><p class="muted">Falls iOS die JSON-Datei nicht direkt speichern kann, kannst du den Inhalt hier kopieren.</p><textarea id="backupPreview" class="xml-preview" rows="18"></textarea><button id="copyBackupBtn" class="primary full-width">Sicherung kopieren</button></section>
       </section>
     </main>
-
-    <div id="toast" class="toast" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
   <script src="app.js"></script>
 </body>
