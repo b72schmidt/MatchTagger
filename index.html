@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" manifest="offline.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MatchTagger">
+  <meta name="theme-color" content="#111827">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>MatchTagger</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">MATCH TAGGER</div>
+        <input id="matchName" class="match-name" value="Neues Spiel" aria-label="Spielname">
+      </div>
+      <div class="clock-wrap">
+        <div id="periodLabel" class="period">H1</div>
+        <div id="clock" class="clock">00:00.0</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <button id="startPause" class="primary">▶ Start</button>
+        <button id="periodBtn">H1 / H2</button>
+        <button id="undoBtn">↶ Letzten löschen</button>
+        <button id="resetBtn" class="danger">Neu</button>
+      </section>
+
+      <section id="tagGrid" class="tag-grid" aria-label="Tag Buttons"></section>
+
+      <section class="panel recent-panel">
+        <div class="panel-title-row">
+          <h2>Letzte Tags</h2>
+          <span id="countBadge" class="badge">0</span>
+        </div>
+        <div id="eventList" class="event-list"><div class="empty">Noch keine Tags.</div></div>
+      </section>
+
+      <section class="panel settings-panel">
+        <details>
+          <summary>Einstellungen &amp; Export</summary>
+          <div class="settings-body">
+            <div class="form-row two-col">
+              <label>Vorlauf (Sek.)<input id="lead" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
+              <label>Nachlauf (Sek.)<input id="lag" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
+            </div>
+            <div class="form-row">
+              <label>Tags (durch Komma getrennt)
+                <textarea id="tagEditor" rows="3"></textarea>
+              </label>
+              <button id="applyTags">Tags übernehmen</button>
+            </div>
+            <div class="export-actions">
+              <button id="exportBtn" class="primary">XML exportieren</button>
+              <button id="showXmlBtn">XML anzeigen</button>
+              <button id="copyXmlBtn">XML kopieren</button>
+            </div>
+            <div id="exportHint" class="hint">Auf iOS 12 öffnet „XML exportieren“ die Datei ggf. in Safari. Von dort über Teilen → „In Dateien sichern“.</div>
+            <textarea id="xmlPreview" class="xml-preview" rows="12" readonly hidden></textarea>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

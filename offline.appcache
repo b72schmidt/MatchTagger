@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# MatchTagger 1.2
+CACHE:
+./
+index.html
+style.css
+app.js
+manifest.webmanifest
+icon-180.png
+icon-512.png
+
+NETWORK:
+*
