@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#171717">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style-v44.css">
+  <link rel="stylesheet" href="style-v45.css">
   <title>MatchTagger</title>
 </head>
 <body>
@@ -20,7 +20,7 @@
         <div class="brand">Spielanalyse</div>
       </div>
       <div class="header-badges">
-        <span class="version-badge">V4.4</span>
+        <span class="version-badge">V4.5</span>
         <span id="networkBadge" class="network-badge">ONLINE</span>
       </div>
     </header>
@@ -53,17 +53,25 @@
             <label>Anstoßzeit<input id="setupKickoff" type="time"></label>
             <label>Spielname <span class="optional">optional</span><input id="setupMatchName" type="text" placeholder="z. B. Testspiel U17"></label>
           </div>
-          <div class="form-grid two-col">
+          <div class="form-grid team-name-grid">
             <label>Team A<input id="setupTeamA" type="text" placeholder="Mein Team"></label>
+            <label>Kürzel A <span class="optional">max. 3</span><input id="setupTeamAShort" type="text" maxlength="3" autocapitalize="characters" placeholder="FCM"></label>
             <label>Team B<input id="setupTeamB" type="text" placeholder="Gegner"></label>
+            <label>Kürzel B <span class="optional">max. 3</span><input id="setupTeamBShort" type="text" maxlength="3" autocapitalize="characters" placeholder="TSV"></label>
           </div>
           <div class="form-grid two-col">
-            <label>Farbe Team A
-              <div class="color-select-wrap"><span id="teamAColorSwatch" class="color-swatch"></span><select id="setupTeamAColor" class="color-select"></select></div>
-            </label>
-            <label>Farbe Team B
-              <div class="color-select-wrap"><span id="teamBColorSwatch" class="color-swatch"></span><select id="setupTeamBColor" class="color-select"></select></div>
-            </label>
+            <div class="team-style-card">
+              <label>Farbe Team A
+                <div class="color-select-wrap"><span id="teamAColorSwatch" class="color-swatch"></span><select id="setupTeamAColor" class="color-select"></select></div>
+              </label>
+              <div class="logo-setup-row"><div id="teamALogoPreview" class="logo-preview">FCM</div><div class="logo-actions"><label class="file-button">Logo wählen<input id="setupTeamALogo" type="file" accept="image/*" hidden></label><button id="clearTeamALogo" type="button" class="small-button">Logo entfernen</button></div></div>
+            </div>
+            <div class="team-style-card">
+              <label>Farbe Team B
+                <div class="color-select-wrap"><span id="teamBColorSwatch" class="color-swatch"></span><select id="setupTeamBColor" class="color-select"></select></div>
+              </label>
+              <div class="logo-setup-row"><div id="teamBLogoPreview" class="logo-preview">TSV</div><div class="logo-actions"><label class="file-button">Logo wählen<input id="setupTeamBLogo" type="file" accept="image/*" hidden></label><button id="clearTeamBLogo" type="button" class="small-button">Logo entfernen</button></div></div>
+            </div>
           </div>
           <div class="form-grid two-col">
             <label>Wettbewerb <span class="optional">optional</span><input id="setupCompetition" type="text" placeholder="Liga, Pokal, Freundschaftsspiel …"></label>
@@ -100,6 +108,12 @@
           <p class="muted small-copy">„Durchgehend“ erzeugt einen Zeitbereich bis zum nächsten durchgehenden Tag. Event-Tags nutzen Vor- und Nachlauf.</p>
         </section>
 
+        <section id="rosterSetupPanel" class="panel setup-panel" hidden>
+          <div class="section-heading"><div><div class="step-number">4</div><h2>Spielerliste</h2></div><span class="badge">für Spieler-Label</span></div>
+          <p class="muted small-copy">Eine Zeile pro Spieler. Diese Liste öffnet sich beim Button „Spieler“ und beschriftet ausschließlich den zuletzt gesetzten ID-Clip.</p>
+          <textarea id="setupRoster" class="roster-textarea" rows="12" spellcheck="false"></textarea>
+        </section>
+
         <div id="setupError" class="validation" aria-live="polite"></div>
         <button id="startGameBtn" class="start-game-button">SPIEL STARTEN</button>
       </section>
@@ -108,7 +122,7 @@
         <div class="screen-title-row"><div><div class="eyebrow">CODE-BOARD</div><h1 id="boardEditorHeading">Board bearbeiten</h1></div><button id="cancelBoardBtn">Abbrechen</button></div>
         <section class="panel">
           <label>Board-Name<input id="boardNameInput" type="text" maxlength="60" placeholder="z. B. Offensivanalyse"></label>
-          <p class="muted small-copy">Typ „Durchgehend“ bleibt aktiv, bis ein anderer durchgehender Code gestartet wird. Die Reihe bestimmt die Position im Live-Board.</p>
+          <p class="muted small-copy">„Durchgehend“ bleibt aktiv, bis ein anderer Zustand startet oder derselbe Button erneut getippt wird. „Spieler-Label“ beschriftet den letzten ID-Clip. Die Reihe bestimmt die Position im Live-Board.</p>
         </section>
         <section class="panel">
           <div class="editor-table-head"><span>Code</span><span>Typ</span><span>Reihe</span><span>Vorlauf</span><span>Nachlauf</span><span></span></div>
@@ -185,9 +199,11 @@
           <div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Code</th><th id="summaryTeamAHead">Team A</th><th id="summaryTeamBHead">Team B</th><th>Gesamt</th></tr></thead><tbody id="summaryTableBody"></tbody></table></div>
         </section>
         <section class="panel">
-          <h2>XML Export</h2>
-          <p class="muted small-copy">Event-Tags werden mit Vor-/Nachlauf exportiert. Durchgehende Tags erhalten ihre echte Start- und Endzeit.</p>
-          <div class="export-actions"><button id="exportXmlBtn" class="primary">XML exportieren</button><button id="showXmlBtn">XML anzeigen</button><button id="copyXmlBtn">XML kopieren</button></div>
+          <h2>Export</h2>
+          <p class="muted small-copy">XML für das Analyseprogramm, CSV für den einfachen Transfer zum Laptop und JSON als vollständige Spielsicherung. Der mitgelieferte Offline-Konverter wandelt CSV oder JSON wieder in Sportscode-XML um.</p>
+          <div class="export-group"><div class="export-label">SPORTSCODE XML</div><div class="export-actions"><button id="exportXmlBtn" class="primary">XML exportieren</button><button id="showXmlBtn">XML anzeigen</button><button id="copyXmlBtn">XML kopieren</button></div></div>
+          <div class="export-group"><div class="export-label">CSV</div><div class="export-actions"><button id="exportCsvBtn" class="primary">CSV exportieren</button><button id="showCsvBtn">CSV anzeigen</button><button id="copyCsvBtn">CSV kopieren</button></div></div>
+          <div class="export-group"><div class="export-label">SPIEL-BACKUP JSON</div><div class="export-actions two-export"><button id="exportGameJsonBtn">JSON exportieren</button><button id="copyGameJsonBtn">JSON kopieren</button></div></div>
           <textarea id="xmlPreview" class="xml-preview" rows="11" hidden></textarea>
         </section>
         <div class="summary-actions"><button id="backToLiveBtn">Zurück zum Spiel</button><button id="newGameFromSummaryBtn" class="danger-ghost">Neues Spiel</button></div>
@@ -198,8 +214,14 @@
         <section class="panel"><p class="muted">Falls iOS die JSON-Datei nicht direkt speichern kann, kannst du den Inhalt hier kopieren.</p><textarea id="backupPreview" class="xml-preview" rows="18"></textarea><button id="copyBackupBtn" class="primary full-width">Sicherung kopieren</button></section>
       </section>
     </main>
+    <div id="playerPicker" class="modal-backdrop" hidden>
+      <div class="player-picker" role="dialog" aria-modal="true" aria-labelledby="playerPickerTitle">
+        <div class="panel-title-row"><div><div class="eyebrow">SPIELER-LABEL</div><h2 id="playerPickerTitle">Spieler auswählen</h2><div id="playerPickerMeta" class="muted small-copy"></div></div><button id="closePlayerPicker" type="button">Schließen</button></div>
+        <div id="playerPickerList" class="player-picker-list"></div>
+      </div>
+    </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
-  <script src="app-v44.js"></script>
+  <script src="app-v45.js"></script>
 </body>
 </html>

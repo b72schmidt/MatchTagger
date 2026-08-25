@@ -1,10 +1,10 @@
 CACHE MANIFEST
-# MatchTagger V4.4 - 2026-08-22 - u15-variant-1
+# MatchTagger V4.5 - 2026-08-25 - v4.5-export-roster
 CACHE:
 ./
 index.html
-style-v44.css
-app-v44.js
+style-v45.css
+app-v45.js
 manifest.webmanifest
 icon-180.png
 icon-512.png
