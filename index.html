@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#171717">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style-v454.css">
+  <link rel="stylesheet" href="style-v46.css">
   <title>MatchTagger</title>
 </head>
 <body>
@@ -20,13 +20,17 @@
         <div class="brand">Spielanalyse</div>
       </div>
       <div class="header-badges">
-        <span class="version-badge">V4.5.4</span>
+        <span class="version-badge">V4.6</span>
         <span id="networkBadge" class="network-badge">ONLINE</span>
       </div>
     </header>
 
     <main>
       <section id="setupScreen" class="screen">
+        <div id="editGameBanner" class="edit-game-banner" hidden>
+          <div><div class="eyebrow">SPIEL BEARBEITEN</div><strong>Änderungen werden auf das laufende Spiel übernommen.</strong><div class="muted small-copy">Zeit und bestehende Tags bleiben erhalten. Spielformat oder Code-Board nur ändern, wenn du die Auswirkung bewusst möchtest.</div></div>
+          <button id="cancelEditGameBtn" type="button">Abbrechen</button>
+        </div>
         <div id="resumeCard" class="resume-card" hidden>
           <div class="resume-copy">
             <div class="eyebrow">GESPEICHERTES SPIEL</div>
@@ -40,8 +44,13 @@
           </div>
         </div>
 
+        <section id="historyPanel" class="panel history-panel">
+          <div class="panel-title-row"><div><div class="eyebrow">ARCHIV</div><h2>Letzte Spiele</h2></div><span id="historyCountBadge" class="badge">0</span></div>
+          <div id="historyList" class="history-list"><div class="empty">Noch keine abgeschlossenen Spiele.</div></div>
+        </section>
+
         <section class="hero-panel">
-          <div class="eyebrow">NEUES SPIEL</div>
+          <div id="setupModeEyebrow" class="eyebrow">NEUES SPIEL</div>
           <h1>Spiel vorbereiten</h1>
           <p>Spieldaten, Teamfarben, Spielformat und Code-Board festlegen. Danach startet die reduzierte Live-Oberfläche.</p>
         </section>
@@ -109,9 +118,15 @@
         </section>
 
         <section id="rosterSetupPanel" class="panel setup-panel" hidden>
-          <div class="section-heading"><div><div class="step-number">4</div><h2>Spielerliste</h2></div><span class="badge">für Spieler-Label</span></div>
-          <p class="muted small-copy">Eine Zeile pro Spieler. Diese Liste öffnet sich beim Button „Spieler“ und beschriftet ausschließlich den zuletzt gesetzten ID-Clip.</p>
-          <textarea id="setupRoster" class="roster-textarea" rows="12" spellcheck="false"></textarea>
+          <div class="section-heading"><div><div class="step-number">4</div><h2>Kader & Aufstellung</h2></div><span class="badge">für ID-Clips</span></div>
+          <div class="form-grid two-col roster-template-grid">
+            <label>Gespeicherter Kader<select id="rosterTemplateSelect"></select></label>
+            <div class="roster-template-actions"><button id="loadRosterTemplateBtn" type="button">Kader laden</button><button id="saveRosterTemplateBtn" type="button">Kader speichern</button><button id="deleteRosterTemplateBtn" type="button" class="danger-ghost">Löschen</button></div>
+          </div>
+          <p class="muted small-copy">Eine Zeile pro Spieler. Gespeicherte Kader können für spätere Spiele wiederverwendet werden.</p>
+          <textarea id="setupRoster" class="roster-textarea" rows="10" spellcheck="false"></textarea>
+          <div class="lineup-heading"><div><div class="eyebrow">AUFSTELLUNG DIESES SPIELS</div><strong>Nur ausgewählte Spieler erscheinen beim ID-Clip</strong></div><div class="lineup-actions"><button id="selectAllLineupBtn" type="button" class="small-button">Alle</button><button id="clearLineupBtn" type="button" class="small-button">Keine</button></div></div>
+          <div id="lineupList" class="lineup-list"></div>
         </section>
 
         <div id="setupError" class="validation" aria-live="polite"></div>
@@ -125,7 +140,7 @@
           <p class="muted small-copy">„Durchgehend“ bleibt aktiv, bis ein anderer Zustand startet oder derselbe Button erneut getippt wird. „Spieler-Label“ beschriftet den letzten ID-Clip. Die Reihe bestimmt die Position im Live-Board.</p>
         </section>
         <section class="panel">
-          <div class="editor-table-head"><span>Code</span><span>Typ</span><span>Reihe</span><span>Vorlauf</span><span>Nachlauf</span><span></span></div>
+          <div class="editor-table-head"><span>Code</span><span>Typ</span><span>Reihe</span><span>Farbe</span><span>Vorlauf</span><span>Nachlauf</span><span></span></div>
           <div id="boardTagRows"></div>
           <button id="addBoardTagBtn" class="add-row-button">+ Code hinzufügen</button>
         </section>
@@ -141,9 +156,15 @@
             <div id="liveCompetition" class="muted"></div>
           </div>
           <div class="scoreboard" aria-label="Spielstand">
-            <div id="scoreTeamA" class="score-team">A</div>
+            <div class="score-side">
+              <div id="scoreTeamA" class="score-team">A</div>
+              <div class="score-adjust" aria-label="Spielstand Team A korrigieren"><button id="scoreAMinus" type="button">−</button><button id="scoreAPlus" type="button">+</button></div>
+            </div>
             <div class="score-line"><span id="scoreA">0</span><span class="score-separator">:</span><span id="scoreB">0</span></div>
-            <div id="scoreTeamB" class="score-team">B</div>
+            <div class="score-side">
+              <div id="scoreTeamB" class="score-team">B</div>
+              <div class="score-adjust" aria-label="Spielstand Team B korrigieren"><button id="scoreBMinus" type="button">−</button><button id="scoreBPlus" type="button">+</button></div>
+            </div>
           </div>
           <div class="live-clock-wrap">
             <div id="livePeriod" class="period">1. HZ</div>
@@ -168,10 +189,11 @@
 
         <div id="liveStatus" class="status-line">Bereit</div>
         <div id="periodReached" class="period-reached" hidden>Abschnittszeit erreicht</div>
+        <div id="undoBar" class="undo-bar" hidden><span id="undoBarText">Tag gesetzt</span><button id="undoBarBtn" type="button">Rückgängig</button></div>
 
         <section class="live-content">
           <div class="tag-area">
-            <div class="live-board-row"><div><div class="eyebrow">CODE-BOARD</div><div id="liveBoardName" class="live-board-name"></div></div><span id="liveEventCount" class="badge">0 Tags</span></div>
+            <div class="live-board-row"><div><div class="eyebrow">CODE-BOARD</div><div id="liveBoardName" class="live-board-name"></div></div><div class="live-board-meta"><span id="autosaveIndicator" class="autosave-indicator">✓ gespeichert</span><span id="liveEventCount" class="badge">0 Tags</span></div></div>
             <div id="activeContinuousBar" class="active-continuous" hidden></div>
             <div id="tagGrid" class="tag-grid" aria-label="Tag Buttons"></div>
           </div>
@@ -180,6 +202,7 @@
             <div id="eventList" class="event-list"><div class="empty">Noch keine Tags.</div></div>
           </aside>
         </section>
+        <button id="editGameBtn" type="button" class="edit-game-button">← Spiel bearbeiten</button>
       </section>
 
       <section id="summaryScreen" class="screen" hidden>
@@ -198,12 +221,17 @@
           <div class="panel-title-row"><h2>Tag-Auswertung</h2></div>
           <div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Code</th><th id="summaryTeamAHead">Team A</th><th id="summaryTeamBHead">Team B</th><th>Gesamt</th></tr></thead><tbody id="summaryTableBody"></tbody></table></div>
         </section>
+        <section id="exportCheckPanel" class="panel export-check-panel">
+          <div class="panel-title-row"><div><div class="eyebrow">EXPORTPRÜFUNG</div><h2 id="exportCheckTitle">Prüfung</h2></div><span id="exportCheckBadge" class="badge">–</span></div>
+          <div id="exportCheckList" class="export-check-list"></div>
+        </section>
         <section class="panel">
           <h2>Export</h2>
-          <p class="muted small-copy">XML für das Analyseprogramm, CSV für den einfachen Transfer zum Laptop und JSON als vollständige Spielsicherung. Der mitgelieferte Offline-Konverter wandelt CSV oder JSON wieder in Sportscode-XML um.</p>
+          <p class="muted small-copy">XML für das Analyseprogramm, CSV für einen einfachen Datentransfer und JSON als vollständige Spielsicherung.</p>
           <div class="export-group"><div class="export-label">SPORTSCODE XML</div><div class="export-actions"><button id="exportXmlBtn" class="primary">XML exportieren</button><button id="showXmlBtn">XML anzeigen</button><button id="copyXmlBtn">XML kopieren</button></div></div>
           <div class="export-group"><div class="export-label">CSV</div><div class="export-actions"><button id="exportCsvBtn" class="primary">CSV exportieren</button><button id="showCsvBtn">CSV anzeigen</button><button id="copyCsvBtn">CSV kopieren</button></div></div>
           <div class="export-group"><div class="export-label">SPIEL-BACKUP JSON</div><div class="export-actions two-export"><button id="exportGameJsonBtn">JSON exportieren</button><button id="copyGameJsonBtn">JSON kopieren</button></div></div>
+          <div class="export-group"><div class="export-label">MATCHTAGGER-PROJEKT</div><div class="export-actions two-export"><button id="exportProjectBtn" class="primary">.matchtagger exportieren</button><button id="copyProjectBtn">Projekt kopieren</button></div><p class="muted small-copy">Enthält Spiel, Board, Kader und Aufstellung als vollständige MatchTagger-Projektsicherung.</p></div>
           <textarea id="xmlPreview" class="xml-preview" rows="11" hidden></textarea>
         </section>
         <div class="summary-actions"><button id="backToLiveBtn">Zurück zum Spiel</button><button id="newGameFromSummaryBtn" class="danger-ghost">Neues Spiel</button></div>
@@ -216,12 +244,14 @@
     </main>
     <div id="playerPicker" class="modal-backdrop" hidden>
       <div class="player-picker" role="dialog" aria-modal="true" aria-labelledby="playerPickerTitle">
-        <div class="panel-title-row"><div><div class="eyebrow">SPIELER-LABEL</div><h2 id="playerPickerTitle">Spieler auswählen</h2><div id="playerPickerMeta" class="muted small-copy"></div></div><button id="closePlayerPicker" type="button">Ohne Spieler</button></div>
-        <div id="playerPickerList" class="player-picker-list"></div>
+        <div class="panel-title-row"><div><div class="eyebrow">ID-CLIP</div><h2 id="playerPickerTitle">Spieler auswählen</h2><div id="playerPickerMeta" class="muted small-copy"></div></div><button id="closePlayerPicker" type="button">Ohne Spieler</button></div>
+        <div id="recentPlayersSection" class="player-section" hidden><div class="player-section-title">Zuletzt verwendet</div><div id="recentPlayerPickerList" class="player-picker-list compact"></div></div>
+        <div class="player-section"><div class="player-section-title">Aufstellung</div><div id="playerPickerList" class="player-picker-list"></div></div>
+        <div class="player-picker-actions"><span id="playerSelectionCount" class="muted">0 ausgewählt</span><button id="savePlayerLabelsBtn" type="button" class="primary">Spieler zuordnen</button></div>
       </div>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
-  <script src="app-v454.js"></script>
+  <script src="app-v46.js"></script>
 </body>
 </html>
