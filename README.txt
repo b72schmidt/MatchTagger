@@ -1,4 +1,4 @@
-MatchTagger V4.6 – iOS 12 Offline Web App
+MatchTagger V4.6.1 – iOS 12 Offline Web App
 
 Enthält alle Funktionen aus V4.5.4 plus:
 - Spiel bearbeiten ohne Neustart
